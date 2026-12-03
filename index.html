@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elijah - Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to right, #efe9de 0%, #d9d0c1 100%);
+            color: #2b2b2b;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        a {
+            color: #8a7968;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2b2b2b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease;
+            color: #2b2b2b;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-links a.active {
+            border-bottom-color: #8a7968;
+            color: #2b2b2b;
+        }
+
+        /* Main layout */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 100px 48px;
+            min-height: 700px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            letter-spacing: -2px;
+            color: #2b2b2b;
+        }
+
+        .hero h1 .accent {
+            color: #8a7968;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: #8a7968;
+            color: #efe9de;
+            font-weight: 500;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+            width: fit-content;
+            margin-bottom: 48px;
+        }
+
+        .hero-button:hover {
+            background-color: #6b5847;
+            opacity: 1;
+        }
+
+        .hero-socials {
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #b8b0a3;
+            border-radius: 50%;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            color: #8a7968;
+        }
+
+        .social-link:hover {
+            border-color: #8a7968;
+            background-color: rgba(138, 121, 104, 0.05);
+        }
+
+        /* Hero Photo with Blob */
+        .hero-photo-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .blob-background {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background-color: rgba(138, 121, 104, 0.1);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-40%, -50%);
+            z-index: 1;
+        }
+
+        .photo-blob {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+            overflow: hidden;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-blob img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            margin-top: 24px;
+            padding: 10px 20px;
+            background-color: #8a7968;
+            color: #efe9de;
+            border: none;
+            border-radius: 2px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .upload-btn:hover {
+            background-color: #6b5847;
+            opacity: 1;
+        }
+
+        .upload-btn.hidden {
+            display: none;
+        }
+
+        .change-link {
+            margin-top: 16px;
+            display: inline-block;
+            font-size: 13px;
+            color: #8a7968;
+            border-bottom: 1px solid #8a7968;
+            padding-bottom: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .change-link:hover {
+            opacity: 0.8;
+        }
+
+        .change-link.hidden {
+            display: none;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 48px;
+            border-top: 1px solid #b8b0a3;
+        }
+
+        section:first-of-type {
+            border-top: none;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            letter-spacing: -0.5px;
+            color: #2b2b2b;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: #6b6256;
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skill-category h3 {
+            font-size: 13px;
+            color: #8a7968;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .skill-category p {
+            color: #2b2b2b;
+            line-height: 1.6;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            border: 1px solid #b8b0a3;
+            padding: 32px;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .project-card:hover {
+            border-color: #8a7968;
+            background-color: rgba(138, 121, 104, 0.05);
+        }
+
+        .project-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #2b2b2b;
+        }
+
+        .project-problem {
+            font-size: 14px;
+            color: #6b6256;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border: 1px solid #b8b0a3;
+            border-radius: 2px;
+            color: #6b6256;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        .project-links a {
+            border-bottom: 1px solid #8a7968;
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .project-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            border: 1px solid #b8b0a3;
+            padding: 28px;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.3);
+            display: flex;
+            gap: 20px;
+        }
+
+        .achievement-card:hover {
+            border-color: #8a7968;
+            background-color: rgba(138, 121, 104, 0.05);
+        }
+
+        .achievement-badge {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            border-radius: 50%;
+            background-color: rgba(138, 121, 104, 0.1);
+            border: 1px solid #8a7968;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #8a7968;
+        }
+
+        .achievement-content h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #2b2b2b;
+        }
+
+        .achievement-issuer {
+            font-size: 13px;
+            color: #6b6256;
+            margin-bottom: 6px;
+        }
+
+        .achievement-date {
+            font-size: 12px;
+            color: #b8b0a3;
+            margin-bottom: 12px;
+        }
+
+        .achievement-verify {
+            font-size: 12px;
+        }
+
+        .achievement-verify a {
+            border-bottom: 1px solid #8a7968;
+            padding-bottom: 1px;
+            transition: all 0.2s ease;
+        }
+
+        .achievement-verify a:hover {
+            opacity: 0.8;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-link {
+            display: block;
+            margin-bottom: 16px;
+            font-size: 16px;
+            border-bottom: 1px solid #8a7968;
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+            width: fit-content;
+            color: #8a7968;
+        }
+
+        .contact-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 20px 24px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 60px 24px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+                margin-bottom: 24px;
+            }
+
+            .hero-photo-wrapper {
+                height: 400px;
+            }
+
+            .blob-background {
+                width: 360px;
+                height: 360px;
+            }
+
+            .photo-blob {
+                width: 320px;
+                height: 320px;
+            }
+
+            .upload-btn {
+                margin-top: 20px;
+                padding: 9px 18px;
+                font-size: 12px;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            h2 {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 16px;
+                padding: 16px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+                margin-bottom: 20px;
+            }
+
+            .hero-button {
+                margin-bottom: 40px;
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+
+            .hero-socials {
+                gap: 20px;
+            }
+
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+
+            .hero-photo-wrapper {
+                height: 350px;
+            }
+
+            .blob-background {
+                width: 300px;
+                height: 300px;
+            }
+
+            .photo-blob {
+                width: 270px;
+                height: 270px;
+            }
+
+            .upload-btn {
+                margin-top: 16px;
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .project-card {
+                padding: 24px;
+            }
+
+            .skills-list {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            section {
+                padding: 50px 20px;
+            }
+
+            h2 {
+                font-size: 28px;
+                margin-bottom: 32px;
+            }
+
+            .about-content p {
+                font-size: 15px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .achievement-card {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+                margin-bottom: 16px;
+            }
+
+            .hero-button {
+                margin-bottom: 32px;
+                padding: 10px 24px;
+                font-size: 13px;
+            }
+
+            .hero-socials {
+                gap: 16px;
+            }
+
+            .social-link {
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+            }
+
+            .hero-photo-wrapper {
+                height: 280px;
+            }
+
+            .blob-background {
+                width: 240px;
+                height: 240px;
+            }
+
+            .photo-blob {
+                width: 220px;
+                height: 220px;
+            }
+
+            .upload-btn {
+                margin-top: 12px;
+                padding: 7px 14px;
+                font-size: 11px;
+            }
+
+            section {
+                padding: 40px 16px;
+            }
+
+            h2 {
+                font-size: 24px;
+                margin-bottom: 28px;
+            }
+
+            .about-content p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Elijah</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Hi,<br>I'm <span class="accent">Elijah</span><br>Full-stack Developer</h1>
+                <a href="mailto:[your.email@example.com]" class="hero-button">Contact</a>
+                
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/[elijah-kenya]" class="social-link" title="LinkedIn">in</a>
+                    <a href="https://github.com/[yourusername]" class="social-link" title="GitHub">⚙</a>
+                    <a href="mailto:[your.email@example.com]" class="social-link" title="Email">✉</a>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrapper">
+                <div class="blob-background"></div>
+                <div class="photo-blob">
+                    <img id="heroPhotoImg" src="assets/photo.jpg" alt="Elijah">
+                </div>
+            </div>
+            <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('photoInput').click()">Upload photo</button>
+            <a href="#" class="change-link hidden" id="changeLink" onclick="event.preventDefault(); document.getElementById('photoInput').click();">Change</a>
+            <input type="file" id="photoInput" accept="image/*" style="display: none;">
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About</h2>
+            <div class="about-content">
+                <p>I build backend systems, web applications, and educational tools that solve practical problems. I focus on clean code, understanding how systems fit together, and delivering solutions that work.</p>
+                <p>Based in Kenya, I'm passionate about creating technology that makes a difference in education and financial inclusion. When I'm not coding, I explore new technologies and contribute to open-source projects.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-list">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <p>Python, JavaScript, SQL, HTML/CSS</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <p>React, Vanilla JavaScript, CSS3</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <p>Django, Flask, PostgreSQL, RESTful APIs</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <p>Git, GitHub, VS Code, Linux, Docker</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>EduTrack</h3>
+                    <p class="project-problem">School management system for attendance, grades, and student records.</p>
+                    <div class="project-stack">
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="[github-link-to-edutrack]">GitHub</a>
+                        <a href="[live-demo-edutrack]">Live Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Virtual Chemistry Lab</h3>
+                    <p class="project-problem">Interactive chemistry simulations for Kenyan secondary students.</p>
+                    <div class="project-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="[github-link-to-chem-lab]">GitHub</a>
+                        <a href="[live-demo-chem-lab]">Live Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>M-PESA SIM Toolkit</h3>
+                    <p class="project-problem">USSD-based toolkit for mobile money transactions and account management.</p>
+                    <div class="project-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">USSD API</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="[github-link-to-mpesa]">GitHub</a>
+                        <a href="[live-demo-mpesa]">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-badge">CS</div>
+                    <div class="achievement-content">
+                        <h3>[Achievement title]</h3>
+                        <div class="achievement-issuer">[Issuer]</div>
+                        <div class="achievement-date">[Month Year]</div>
+                        <div class="achievement-verify">
+                            <a href="[verify-link]">Verify</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-badge">PY</div>
+                    <div class="achievement-content">
+                        <h3>[Achievement title]</h3>
+                        <div class="achievement-issuer">[Issuer]</div>
+                        <div class="achievement-date">[Month Year]</div>
+                        <div class="achievement-verify">
+                            <a href="[verify-link]">Verify</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-badge">WD</div>
+                    <div class="achievement-content">
+                        <h3>[Achievement title]</h3>
+                        <div class="achievement-issuer">[Issuer]</div>
+                        <div class="achievement-date">[Month Year]</div>
+                        <div class="achievement-verify">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-content">
+                <a href="mailto:[your.email@example.com]" class="contact-link">Email: [your.email@example.com]</a>
+                <a href="https://linkedin.com/in/[elijah-kenya]" class="contact-link">LinkedIn: linkedin.com/in/[elijah-kenya]</a>
+                <a href="https://github.com/[yourusername]" class="contact-link">GitHub: github.com/[yourusername]</a>
+                <a href="https://[elijah.dev]" class="contact-link">Portfolio: [elijah.dev]</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroPhotoImg = document.getElementById('heroPhotoImg');
+            const photoInput = document.getElementById('photoInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const changeLink = document.getElementById('changeLink');
+
+            // Load saved photo from localStorage on page start
+            function loadSavedPhoto() {
+                const savedPhoto = localStorage.getItem('heroPhoto');
+                if (savedPhoto) {
+                    heroPhotoImg.src = savedPhoto;
+                    uploadBtn.classList.add('hidden');
+                    changeLink.classList.remove('hidden');
+                } else {
+                    uploadBtn.classList.remove('hidden');
+                    changeLink.classList.add('hidden');
+                }
+            }
+
+            // Save and display chosen photo
+            photoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const dataUrl = event.target.result;
+                        heroPhotoImg.src = dataUrl;
+                        localStorage.setItem('heroPhoto', dataUrl);
+                        uploadBtn.classList.add('hidden');
+                        changeLink.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Load saved photo on page start
+            loadSavedPhoto();
+        });
+    </script>
+</body>
+</html>
